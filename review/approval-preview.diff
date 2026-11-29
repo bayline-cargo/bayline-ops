@@ -1,0 +1,17 @@
+diff --git a/src/bayline/approval_preview.py b/src/bayline/approval_preview.py
+new file mode 100644
+--- /dev/null
++++ b/src/bayline/approval_preview.py
+@@ -0,0 +1,12 @@
++from .drafts import approve_draft, get_draft
++
++
++def approve_from_preview(connection, preview, draft_id, desk_message_id,
++                         author, at, *, edited_body=None):
++    draft = get_draft(connection, draft_id)
++    body = draft["body"] if edited_body is None else edited_body
++    if preview["draft_id"] != draft_id:
++        raise ValueError("Preview a draft before approving it")
++    return approve_draft(
++        connection, draft_id, author, at, edited_body=body,
++    )
