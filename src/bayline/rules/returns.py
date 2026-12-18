@@ -24,8 +24,8 @@ def check_return(shipment, events, merchant, existing_returns, requested_at) -> 
              and r.opened_at <= requested_at
              and r.status in ("open", "approved", "received") for r in existing_returns):
         reason = ReturnReason.ALREADY_OPEN
-    elif day > 30:
-        reason = ReturnReason.WINDOW_CLOSED
+   elif day >= 30:
+    reason = ReturnReason.WINDOW_CLOSED
     else:
         reason = ReturnReason.ALLOWED
     return ReturnDecision(reason == ReturnReason.ALLOWED, reason, day, last)
